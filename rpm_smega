@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Preview – Generator RPM SMK N 1 Purbalingga</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 2cm;
+    }
+    @media print {
+      body { margin: 0; background: #fff; }
+      .header, #formCard, #loadingBox, .ekspor-bar, .btn-row, .btn-primary, .badge { display: none !important; }
+      .wrap { max-width: 100%; padding: 0; }
+      .card { box-shadow: none; border: none; padding: 0; margin-bottom: 10px; }
+      .section { page-break-inside: avoid; }
+      .sub { page-break-inside: avoid; }
+      .meta-row { border-bottom: 1px solid #ccc; }
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,Helvetica,sans-serif;background:#f6f7fb;color:#1f2937;min-height:100vh}
+
+    /* ── HEADER ── */
+    .header{background:linear-gradient(135deg,#0d4bb8,#1d4ed8);color:#fff;padding:18px 24px;display:flex;align-items:center;gap:14px}
+    .logo{width:46px;height:46px;border-radius:50%;background:#fff;color:#0d4bb8;display:grid;place-items:center;font-weight:900;font-size:18px;flex-shrink:0}
+    .header h1{font-size:20px;font-weight:900;line-height:1.2}
+    .header p{font-size:12px;color:#bfdbfe;margin-top:3px}
+
+    /* ── WRAP ── */
+    .wrap{max-width:1060px;margin:0 auto;padding:20px}
+
+    /* ── CARD ── */
+    .card{background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+
+    /* ── BADGE ── */
+    .badge{display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:11px;font-weight:800;padding:5px 10px;border-radius:10px;margin-bottom:10px}
+
+    /* ── INFO BOX ── */
+    .info{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.5;margin-bottom:18px}
+
+    /* ── GRID FORM ── */
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+    label{display:block;font-size:11px;font-weight:800;color:#4b5563;margin-bottom:5px;text-transform:uppercase;letter-spacing:.03em}
+    input,select{width:100%;padding:10px 12px;border:1px solid #cfd8e3;border-radius:10px;font-size:14px;background:#fff;color:#111}
+    input:focus,select:focus{outline:2px solid #3b82f6;border-color:#3b82f6}
+
+    /* ── BUTTON ── */
+    .btn-primary{width:100%;padding:14px;background:#1d4ed8;color:#fff;border:0;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:8px}
+    .btn-sm{padding:9px 14px;border:0;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;color:#fff}
+
+    /* ── LOADING ── */
+    .loading{display:none;flex-direction:column;align-items:center;gap:14px;padding:28px 0}
+    .spinner{width:42px;height:42px;border:4px solid #e5e7eb;border-top-color:#1d4ed8;border-radius:50%;animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* ── RESULT ── */
+    .result-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px}
+    .btn-row{display:flex;gap:8px;flex-wrap:wrap}
+    .kode{font-size:10px;color:#9ca3af;font-family:monospace;margin-bottom:4px}
+    .doc-title{font-size:24px;font-weight:900;margin:0}
+
+    /* ── META TABLE ── */
+    .meta{border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;margin-top:16px}
+    .meta-row{display:grid;grid-template-columns:35% 65%;border-bottom:1px solid #f3f4f6}
+    .meta-row:last-child{border-bottom:0}
+    .meta-k{background:#f9fafb;padding:9px 12px;font-weight:700;font-size:13px}
+    .meta-v{padding:9px 12px;font-size:13px}
+
+    /* ── SECTION ── */
+    .section{border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;margin-top:16px}
+    .section-head{padding:10px 14px;color:#fff;font-size:13px;font-weight:700}
+    .section-body{padding:16px;background:#fff}
+
+    /* ── SUB ── */
+    .sub{margin-bottom:14px}
+    .sub:last-child{margin-bottom:0}
+    .sub-lbl{font-size:10px;font-weight:800;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+    .sub-val{background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;padding:12px;font-size:13px;line-height:1.65;white-space:pre-line}
+    .sub-val.purple{background:#faf5ff}
+
+    /* ── TAGS ── */
+    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+    .tag{background:#dbeafe;color:#1e40af;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700}
+
+    /* ── ASESMEN ── */
+    .asesmen-box{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px}
+    ol{padding-left:18px}
+    li{margin-bottom:7px;font-size:13px}
+    .kunci-box{margin-top:4px;padding:5px 9px;background:#ecfdf5;border:1px solid #bbf7d0;border-radius:8px;color:#166534;font-size:11px}
+
+    /* ── TTD ── */
+    .ttd{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center;margin-top:4px}
+    .ttd-role{color:#6b7280;white-space:pre-line;min-height:80px;font-size:13px}
+    .ttd-name{font-weight:800;font-size:13px}
+    .ttd-nip{font-size:11px;color:#6b7280}
+
+    /* ── EKSPOR BAR ── */
+    .ekspor-bar{background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .ekspor-label{font-weight:700;color:#1d4ed8;font-size:14px}
+
+    /* ── TOAST ── */
+    .toast{position:fixed;top:16px;right:16px;z-index:999;background:#16a34a;color:#fff;border-radius:12px;padding:12px 16px;font-weight:700;font-size:13px;box-shadow:0 8px 20px rgba(0,0,0,.15);display:none}
+
+    @media(max-width:680px){.grid,.ttd,.meta-row{grid-template-columns:1fr}.btn-row{flex-direction:column}}
+  </style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">R</div>
+  <div>
+    <h1>Generator RPM Berbasis AI</h1>
+    <p>SMK Negeri 1 Purbalingga · Kurikulum Merdeka · Deep Learning · Tanpa API Key</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- FORM CARD -->
+  <div class="card" id="formCard">
+    <div class="badge">LANGKAH 1</div>
+    <h2 style="font-size:20px;margin-bottom:12px">Isi Data Pembelajaran</h2>
+    <div class="info">Guru langsung pakai tanpa login dan tanpa API key. AI diproses di server. Cocok untuk semua mapel: <strong>produktif, normatif, dan adaptif</strong>.</div>
+
+    <div class="grid">
+      <div>
+        <label for="mata_pelajaran">Mata Pelajaran <span style="color:#dc2626">*</span></label>
+        <input id="mata_pelajaran" placeholder="cth: Matematika / Bahasa Indonesia / Dasar-Dasar TKJ" />
+      </div>
+      <div>
+        <label for="topik">Topik Pembelajaran <span style="color:#dc2626">*</span></label>
+        <input id="topik" placeholder="cth: Sistem Persamaan Linear / Fiber Optik" />
+      </div>
+      <div>
+        <label for="fase_kelas">Fase / Kelas / Program Keahlian <span style="color:#dc2626">*</span></label>
+        <select id="fase_kelas">
+          <option value="">— Pilih —</option>
+          <optgroup label="TKJ">
+            <option>Fase E / X / TKJ</option>
+            <option>Fase F / XI / TKJ</option>
+            <option>Fase F / XII / TKJ</option>
+          </optgroup>
+          <optgroup label="RPL">
+            <option>Fase E / X / RPL</option>
+            <option>Fase F / XI / RPL</option>
+            <option>Fase F / XII / RPL</option>
+          </optgroup>
+          <optgroup label="Kuliner">
+            <option>Fase E / X / Kuliner</option>
+            <option>Fase F / XI / Kuliner</option>
+            <option>Fase F / XII / Kuliner</option>
+          </optgroup>
+          <optgroup label="Akuntansi">
+            <option>Fase E / X / Akuntansi</option>
+            <option>Fase F / XI / Akuntansi</option>
+            <option>Fase F / XII / Akuntansi</option>
+          </optgroup>
+          <optgroup label="Manajemen Perkantoran">
+            <option>Fase E / X / Manajemen Perkantoran</option>
+            <option>Fase F / XI / Manajemen Perkantoran</option>
+            <option>Fase F / XII / Manajemen Perkantoran</option>
+          </optgroup>
+          <optgroup label="Pemasaran">
+            <option>Fase E / X / Pemasaran</option>
+            <option>Fase F / XI / Pemasaran</option>
+            <option>Fase F / XII / Pemasaran</option>
+          </optgroup>
+          <optgroup label="Kecantikan">
+            <option>Fase E / X / Kecantikan</option>
+            <option>Fase F / XI / Kecantikan</option>
+            <option>Fase F / XII / Kecantikan</option>
+          </optgroup>
+        </select>
+      </div>
+      <div>
+        <label for="semester">Semester</label>
+        <select id="semester">
+          <option>Gasal 2026/2027</option>
+          <option>Genap 2026/2027</option>
+          <option>Gasal 2025/2026</option>
+          <option>Genap 2025/2026</option>
+        </select>
+      </div>
+      <div>
+        <label for="jumlah_jp">Jumlah Pertemuan & JP</label>
+        <select id="jumlah_jp">
+          <option>1 Pertemuan × 6 JP × 45 menit</option>
+          <option>2 Pertemuan × 6 JP × 45 menit</option>
+          <option>3 Pertemuan × 6 JP × 45 menit</option>
+          <option>4 Pertemuan × 6 JP × 45 menit</option>
+        </select>
+      </div>
+      <div>
+        <label for="guru">Guru Mata Pelajaran</label>
+        <input id="guru" value="Satyo Nugroho, S.Kom." />
+      </div>
+    </div>
+
+    <div id="errBox" style="display:none;margin-top:14px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:11px 14px;border-radius:12px;font-size:13px"></div>
+
+    <button class="btn-primary" id="btnGenerate">
+      <span>✨</span><span>Generate RPM dengan AI</span>
+    </button>
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading card" id="loadingBox">
+    <div class="spinner"></div>
+    <div style="font-weight:700;font-size:16px">Membuat RPM…</div>
+    <div id="loadingMsg" style="font-size:13px;color:#6b7280">Menganalisis materi dan peserta didik...</div>
+    <div style="font-size:12px;color:#9ca3af">Tunggu sebentar, biasanya 10–20 detik</div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="resultArea" style="display:none">
+
+    <div class="card">
+      <div class="result-header">
+        <div>
+          <div class="kode">KUR/PRP/FO-001 · Rev.02 · 1 Juni 2025</div>
+          <div class="doc-title">RENCANA PEMBELAJARAN MENDALAM</div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-sm" style="background:#4b5563" onclick="copyMd()">📋 Salin MD</button>
+          <button class="btn-sm" style="background:#1d4ed8" onclick="exportDoc()">📄 Unduh DOC</button>
+          <button class="btn-sm" style="background:#dc2626" onclick="printPdf()">🖨️ Cetak/PDF</button>
+        </div>
+      </div>
+      <div class="meta" id="metaTable"></div>
+    </div>
+
+    <!-- SEKSI 1 -->
+    <div class="section">
+      <div class="section-head" style="background:#1d4ed8">1. IDENTIFIKASI</div>
+      <div class="section-body" id="sec1"></div>
+    </div>
+
+    <!-- SEKSI 2 -->
+    <div class="section">
+      <div class="section-head" style="background:#15803d">2. DESAIN PEMBELAJARAN</div>
+      <div class="section-body" id="sec2"></div>
+    </div>
+
+    <!-- SEKSI 3 -->
+    <div class="section">
+      <div class="section-head" style="background:#7e22ce">3. PENGALAMAN BELAJAR</div>
+      <div class="section-body" id="sec3"></div>
+    </div>
+
+    <!-- SEKSI 4 -->
+    <div class="section">
+      <div class="section-head" style="background:#c2410c">4. ASESMEN PEMBELAJARAN</div>
+      <div class="section-body" id="sec4"></div>
+    </div>
+
+    <!-- TTD -->
+    <div class="card" id="ttdBox"></div>
+
+    <!-- EKSPOR BAR -->
+    <div class="ekspor-bar">
+      <span class="ekspor-label">Ekspor Dokumen</span>
+      <div class="btn-row">
+        <button class="btn-sm" style="background:#4b5563" onclick="copyMd()">📋 Salin Markdown</button>
+        <button class="btn-sm" style="background:#1d4ed8" onclick="exportDoc()">📄 Unduh DOC</button>
+        <button class="btn-sm" style="background:#dc2626" onclick="🖨️ Simpan PDF" onclick="printPdf()">🖨️ Simpan PDF</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let RPM = null;
+let FORM = {};
+
+const $ = id => document.getElementById(id);
+
+function showToast(msg){
+  const t=$('toast'); t.textContent='✅ '+msg; t.style.display='block';
+  setTimeout(()=>t.style.display='none',2500);
+}
+
+function sub(label,value,cls=''){
+  return `<div class="sub"><div class="sub-lbl">${label}</div><div class="sub-val ${cls}">${value||'—'}</div></div>`;
+}
+function tags(arr){
+  if(!arr||!arr.length) return '';
+  return `<div class="tags">${arr.map(t=>`<span class="tag">✓ ${t}</span>`).join('')}</div>`;
+}
+function qlist(arr,post=false){
+  if(!arr||!arr.length) return '';
+  return '<ol>'+arr.map(q=>post
+    ?`<li><strong>${q.soal}</strong><div class="kunci-box"><strong>Kunci:</strong> ${q.kunci} &nbsp;|&nbsp; <strong>Skor:</strong> ${q.skor}</div></li>`
+    :`<li>${q.pertanyaan}</li>`
+  ).join('')+'</ol>';
+}
+function tagSub(label, obj){
+  if(!obj) return '';
+  return `<div class="sub"><div class="sub-lbl">${label}</div>
+    ${tags(obj.dipilih)}
+    <div class="sub-val">${obj.karakteristik||'—'}</div></div>`;
+}
+
+function renderResult(r){
+  // META
+  const mRows = [
+    ['Nama Sekolah','SMK Negeri 1 Purbalingga'],
+    ['Mata Pelajaran',FORM.mata_pelajaran],
+    ['Guru Mata Pelajaran',FORM.guru],
+    ['Fase / Kelas / Program Keahlian',FORM.fase_kelas],
+    ['Alokasi Waktu',FORM.jumlah_jp],
+    ['Semester',FORM.semester],
+    ['Topik Pembelajaran',FORM.topik],
+  ];
+  $('metaTable').innerHTML = mRows.map(([k,v])=>`<div class="meta-row"><div class="meta-k">${k}</div><div class="meta-v">${v||'—'}</div></div>`).join('');
+
+  // SEC 1
+  const id = r.identifikasi||{};
+  $('sec1').innerHTML =
+    sub('Peserta Didik', id.peserta_didik)+
+    sub('Materi Pelajaran', id.materi_pelajaran)+
+    tagSub('Dimensi Profil Lulusan', id.dimensi_profil)+
+    tagSub('Visi-Misi Sekolah (SMART)', id.visi_misi)+
+    tagSub('Sekolah Berintegritas', id.integritas)+
+    tagSub('Sekolah Adiwiyata', id.adiwiyata)+
+    sub('Sekolah Ramah Anak', id.ramah_anak);
+
+  // SEC 2
+  const d = r.desain||{};
+  $('sec2').innerHTML =
+    sub('Capaian Pembelajaran', d.cp)+
+    sub('Lintas Disiplin Ilmu', d.lintas_disiplin)+
+    sub('Tujuan Pembelajaran', d.tp)+
+    sub('Topik Esensial', d.topik_esensial)+
+    sub('Praktik Pedagogis', d.praktik_pedagogis)+
+    sub('Kemitraan Pembelajaran', d.kemitraan)+
+    sub('Lingkungan Pembelajaran', d.lingkungan)+
+    sub('Pemanfaatan Digital', d.pemanfaatan_digital);
+
+  // SEC 3
+  const pb = r.pengalaman_belajar||{};
+  $('sec3').innerHTML =
+    sub('A. AWAL — Apersepsi', pb.awal, 'purple')+
+    sub('B. INTI · 1. Memahami', pb.inti_memahami, 'purple')+
+    sub('B. INTI · 2. Mengaplikasi', pb.inti_mengaplikasi, 'purple')+
+    sub('B. INTI · 3. Merefleksi', pb.inti_merefleksi, 'purple')+
+    sub('C. PENUTUP', pb.penutup, 'purple');
+
+  // SEC 4
+  const as = r.asesmen||{};
+  $('sec4').innerHTML =
+    `<div class="sub"><div class="sub-lbl">A. Pre-Test — 5 Pertanyaan Pemantik</div><div class="asesmen-box">${qlist(as.pre_test)}</div></div>`+
+    `<div class="sub"><div class="sub-lbl">B. Asesmen Proses — 5 Pertanyaan</div><div class="asesmen-box">${qlist(as.proses)}</div></div>`+
+    `<div class="sub"><div class="sub-lbl">C. Post-Test — 10 Soal + Kunci</div><div class="asesmen-box">${qlist(as.post_test,true)}</div></div>`;
+
+  // TTD
+  const tgl = new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  $('ttdBox').innerHTML = `<div class="ttd">
+    <div><div class="ttd-role">Mengetahui,\nKepala SMK N 1 Purbalingga</div><div class="ttd-name">Maryono, S.Pd., M.Si.</div><div class="ttd-nip">NIP. 19660701 200012 1 002</div></div>
+    <div><div class="ttd-role">WKS 1 Kurikulum,</div><div class="ttd-name">Satyo Nugroho, S.Kom.</div><div class="ttd-nip">NIP. 19780714 200903 1 006</div></div>
+    <div><div class="ttd-role">Purbalingga, ${tgl}\nGuru Mata Pelajaran,</div><div class="ttd-name">${FORM.guru}</div><div class="ttd-nip">NIP. 19780714 200903 1 006</div></div>
+  </div>`;
+
+  $('resultArea').style.display='block';
+  $('resultArea').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── DEMO GENERATE (tanpa server, pakai data simulasi) ─────────────
+function demoGenerate(){
+  const mp=$('mata_pelajaran').value.trim();
+  const topik=$('topik').value.trim();
+  const fase=$('fase_kelas').value;
+  const semester=$('semester').value;
+  const jp=$('jumlah_jp').value;
+  const guru=$('guru').value.trim();
+
+  if(!mp||!topik||!fase){
+    const e=$('errBox'); e.style.display='block';
+    e.textContent='Harap isi Mata Pelajaran, Fase/Kelas, dan Topik Pembelajaran.'; return;
+  }
+  $('errBox').style.display='none';
+  FORM={mata_pelajaran:mp,guru:guru||'Guru',fase_kelas:fase,semester,jumlah_jp:jp,topik};
+
+  $('formCard').style.display='none';
+  const lb=$('loadingBox'); lb.style.display='flex';
+  const msgs=['Menganalisis materi dan peserta didik...','Merancang desain pembelajaran...','Menyusun pengalaman belajar dan asesmen...','Finalisasi dokumen RPM...'];
+  let mi=0; const ti=setInterval(()=>{ mi++; if(mi<msgs.length) $('loadingMsg').textContent=msgs[mi]; },3000);
+
+  setTimeout(()=>{
+    clearInterval(ti); lb.style.display='none';
+    RPM = {
+      identifikasi:{
+        peserta_didik:`Peserta didik pada program keahlian yang sedang belajar ${mp} dengan topik ${topik} memiliki latar belakang yang beragam. Sebagian besar sudah mengenal konsep dasar dari pengalaman sehari-hari, namun kedalaman pemahaman masih perlu diperkuat.\n\nKesiapan belajar peserta didik cukup baik untuk mengikuti pembelajaran ini. Mereka memiliki motivasi yang bervariasi, ada yang termotivasi oleh keingintahuan akademis dan ada yang lebih tertarik pada aspek terapan dan praktis.\n\nKebutuhan belajar peserta didik mencakup penjelasan yang konkret, contoh relevan, dan kesempatan untuk mencoba secara langsung. Pendekatan kolaboratif dan umpan balik yang cepat akan sangat membantu proses pemahaman mereka.`,
+        materi_pelajaran:`Materi ${topik} pada mata pelajaran ${mp} merupakan bagian penting dari kurikulum yang memiliki keterkaitan kuat dengan kompetensi yang ingin dicapai. Materi ini membutuhkan pemahaman konseptual yang baik sebelum masuk ke penerapan.\n\nRelevansi materi sangat tinggi, baik untuk keperluan akademik maupun untuk kebutuhan praktis di dunia kerja. Penguasaan materi ini akan memberi fondasi yang kuat bagi peserta didik dalam menghadapi tantangan berikutnya.\n\nTingkat kesulitan materi termasuk sedang hingga tinggi, tergantung dari latar belakang peserta didik. Guru perlu menyediakan scaffolding yang cukup agar semua peserta didik dapat mengikuti alur pembelajaran secara bertahap.`,
+        dimensi_profil:{
+          dipilih:['Penalaran Kritis','Kolaborasi','Kemandirian','Kreativitas','Komunikasi'],
+          karakteristik:`Materi ${topik} menuntut peserta didik untuk berpikir kritis dalam menganalisis informasi, memilah fakta, dan menarik kesimpulan yang logis. Kemampuan ini dilatih melalui diskusi, studi kasus, dan tugas analitis.\n\nSelain itu, kegiatan pembelajaran dirancang untuk menumbuhkan kemandirian, kreativitas, dan kemampuan berkomunikasi. Siswa dibiasakan menyampaikan pendapat, mendengarkan orang lain, dan bekerja sama dalam tim.`
+        },
+        visi_misi:{
+          dipilih:['Mandiri','Adaptif','Teruji','Inovatif'],
+          karakteristik:`Pembelajaran ini sejalan dengan visi SMART sekolah, khususnya pada aspek kemandirian belajar, kemampuan beradaptasi, dan pengujian kompetensi. Peserta didik didorong untuk aktif, percaya diri, dan bertanggung jawab.\n\nSemangat inovatif ditumbuhkan melalui eksplorasi solusi, kreasi hasil kerja, dan refleksi terhadap proses belajar. Hal ini membentuk karakter siswa yang siap menghadapi tantangan zaman.`
+        },
+        integritas:{
+          dipilih:['Kejujuran','Tanggung Jawab','Disiplin','Kerja Keras','Mandiri'],
+          karakteristik:`Nilai kejujuran dan tanggung jawab ditanamkan sejak awal pembelajaran melalui kesepakatan kelas, penyelesaian tugas tepat waktu, dan asesmen yang autentik. Siswa dibiasakan untuk bekerja keras dan mandiri.\n\nDisiplin waktu dan proses menjadi bagian penting dalam pembelajaran ini. Siswa diajarkan untuk menghargai proses, tidak hanya hasil, sehingga tumbuh karakter yang kuat dan profesional.`
+        },
+        adiwiyata:{
+          dipilih:['Peduli','Lingkungan','Bertanggung Jawab'],
+          karakteristik:`Pembelajaran dilaksanakan dengan memperhatikan lingkungan belajar yang bersih, rapi, dan kondusif. Siswa dibiasakan untuk menjaga kebersihan, menggunakan sumber daya secara efisien, dan bertanggung jawab terhadap area belajarnya.`
+        },
+        ramah_anak:`Suasana pembelajaran dibangun secara aman, nyaman, dan inklusif. Setiap siswa dihargai, diberi ruang untuk bertanya tanpa rasa takut, dan didukung untuk berkembang sesuai potensinya masing-masing.`
+      },
+      desain:{
+        cp:`Peserta didik mampu memahami konsep inti ${topik}, menganalisis permasalahan yang berkaitan, menerapkan prosedur yang tepat, dan menyajikan hasil secara sistematis sesuai fase ${fase.split('/')[0].trim()}.`,
+        lintas_disiplin:`Materi ${topik} berkaitan dengan berbagai bidang ilmu yang saling mendukung. Koneksi lintas disiplin memperkuat pemahaman dan memperluas perspektif peserta didik dalam menyelesaikan masalah.`,
+        tp:`1. Peserta didik mampu menjelaskan konsep inti ${topik} secara runtut dan benar.\n2. Peserta didik mampu mengidentifikasi komponen, unsur, atau prosedur yang berkaitan dengan ${topik}.\n3. Peserta didik mampu menerapkan langkah kerja secara sistematis dan aman.\n4. Peserta didik mampu menganalisis masalah sederhana yang berkaitan dengan ${topik}.\n5. Peserta didik mampu menyajikan hasil belajar secara jelas dan bertanggung jawab.`,
+        topik_esensial:`1. Konsep dan definisi inti ${topik}\n2. Komponen, unsur, dan hubungan antarunsur\n3. Prosedur dan langkah kerja yang sistematis\n4. Penerapan dalam konteks nyata\n5. Analisis masalah dan evaluasi hasil`,
+        praktik_pedagogis:`Model pembelajaran: Problem Based Learning (PBL). Strategi: apersepsi kontekstual, demonstrasi, observasi, diskusi kelompok, latihan terstruktur, presentasi hasil. Metode: tanya jawab, penugasan, diskusi, praktik terbimbing.`,
+        kemitraan:`Kemitraan dilakukan dengan guru sejawat, pembimbing lapangan, dan mitra DUDI yang relevan. Keterlibatan mitra memberi konteks kerja nyata dan standar profesional yang memperkaya pengalaman belajar.`,
+        lingkungan:`Lingkungan kelas dibangun secara tertib, aman, dan inklusif. Tata letak mendukung diskusi dan kerja kelompok. Pemanfaatan ruang virtual dilakukan untuk berbagi materi, instruksi, dan dokumentasi hasil belajar.`,
+        pemanfaatan_digital:`Pemanfaatan digital mencakup presentasi interaktif, video pembelajaran, dokumen panduan digital, dan platform komunikasi. Alat digital digunakan untuk mendukung eksplorasi, kolaborasi, dan pelaporan hasil belajar.`
+      },
+      pengalaman_belajar:{
+        awal:`Guru membuka kelas dengan salam, doa, dan presensi. Selanjutnya guru mengajukan pertanyaan pemantik yang mengaitkan topik ${topik} dengan pengalaman nyata siswa. Guru menyampaikan tujuan pembelajaran, alur kegiatan, dan hasil yang diharapkan pada pertemuan ini agar siswa memiliki gambaran yang jelas.`,
+        inti_memahami:`Peserta didik mengamati penjelasan, media, atau contoh kasus yang berkaitan dengan ${topik}. Melalui tanya jawab dan diskusi terarah, siswa mengidentifikasi konsep inti, istilah penting, dan hubungan antarunsur. Guru memandu agar pemahaman dibangun secara sadar, bertahap, dan bermakna.`,
+        inti_mengaplikasi:`Peserta didik menyelesaikan tugas, latihan, atau simulasi yang relevan dengan ${topik}. Mereka menerapkan konsep yang dipelajari melalui langkah kerja yang runtut dan mendokumentasikan hasilnya. Guru memberikan pendampingan dan umpan balik agar proses belajar terasa menantang sekaligus menggembirakan.`,
+        inti_merefleksi:`Peserta didik meninjau kembali proses dan hasil belajarnya. Siswa mengungkapkan bagian yang sudah dipahami, kesulitan yang masih dihadapi, dan langkah perbaikan ke depan. Refleksi mandiri dipandu oleh guru agar siswa semakin sadar terhadap kualitas dan strategi belajar mereka.`,
+        penutup:`Guru dan peserta didik bersama-sama menyimpulkan inti pembelajaran ${topik}. Guru memberikan umpan balik terhadap proses dan hasil kerja, menegaskan nilai disiplin dan tanggung jawab, serta menyampaikan gambaran materi berikutnya.`
+      },
+      asesmen:{
+        pre_test:[
+          {no:1,pertanyaan:`Apa yang sudah kamu ketahui tentang ${topik}?`},
+          {no:2,pertanyaan:`Mengapa ${topik} penting dipelajari pada ${mp}?`},
+          {no:3,pertanyaan:`Apa yang ingin kamu pelajari dari topik ini?`},
+          {no:4,pertanyaan:`Kesulitan apa yang mungkin muncul saat mempelajari ${topik}?`},
+          {no:5,pertanyaan:`Bagaimana hubungan ${topik} dengan kegiatan nyata sehari-hari?`}
+        ],
+        proses:[
+          {no:1,pertanyaan:`Konsep inti apa yang paling penting dari ${topik}?`},
+          {no:2,pertanyaan:`Langkah mana yang harus dilakukan secara berurutan dan mengapa?`},
+          {no:3,pertanyaan:`Bagian mana yang paling menantang dalam tugas ini?`},
+          {no:4,pertanyaan:`Bagaimana cara memastikan hasil kerjamu sudah tepat?`},
+          {no:5,pertanyaan:`Apa perbaikan yang perlu kamu lakukan agar hasilnya lebih baik?`}
+        ],
+        post_test:[
+          {no:1,soal:`Jelaskan pengertian ${topik}.`,kunci:`Jawaban memuat definisi, fungsi, dan konteks penerapan.`,skor:10},
+          {no:2,soal:`Sebutkan unsur penting yang berkaitan dengan ${topik}.`,kunci:`Minimal 3 unsur yang relevan dan tepat.`,skor:10},
+          {no:3,soal:`Jelaskan langkah kerja dasar pada ${topik}.`,kunci:`Langkah urut, lengkap, dan disertai alasan.`,skor:10},
+          {no:4,soal:`Mengapa ketelitian penting dalam ${topik}?`,kunci:`Berkaitan dengan akurasi, keamanan, dan kualitas hasil.`,skor:10},
+          {no:5,soal:`Bagaimana hubungan ${topik} dengan dunia kerja?`,kunci:`Relevansi langsung pada kompetensi dan karir.`,skor:10},
+          {no:6,soal:`Sebutkan alat atau media yang digunakan pada ${topik}.`,kunci:`Minimal 3 contoh yang tepat dan relevan.`,skor:10},
+          {no:7,soal:`Apa risiko jika prosedur pada ${topik} tidak diikuti?`,kunci:`Akibat kesalahan prosedur terhadap hasil atau keamanan.`,skor:10},
+          {no:8,soal:`Bagaimana cara mengevaluasi hasil kerja pada ${topik}?`,kunci:`Kriteria evaluasi yang relevan dan terukur.`,skor:10},
+          {no:9,soal:`Apa manfaat mempelajari ${topik} bagi siswa SMK?`,kunci:`Kompetensi, karir, dan kontribusi nyata.`,skor:10},
+          {no:10,soal:`Tuliskan kesimpulan singkat pembelajaran ${topik}.`,kunci:`Mencakup konsep inti, penerapan, dan nilai yang dipelajari.`,skor:10}
+        ]
+      }
+    };
+    renderResult(RPM);
+  }, 11000);
+}
+
+$('btnGenerate').addEventListener('click', demoGenerate);
+
+function exportDoc(){
+  if(!RPM) return;
+  const r=RPM, tgl=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  const esc=s=>String(s||'').replace(/[&<>"']/g,(m)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]||m));
+  const row=(k,v)=>`<tr><td style="font-weight:bold;background:#f0f4ff;padding:6px 10px;border:1px solid #ccc;width:35%">${k}</td><td style="padding:6px 10px;border:1px solid #ccc">${v||'—'}</td></tr>`;
+  const sec=(n,t,c,b)=>`<h2 style="background:${c};color:#fff;padding:8px 14px;font-size:13pt;margin:20px 0 0">${n}. ${t}</h2><div style="border:1px solid #ddd;padding:14px">${b}</div>`;
+  const sb=(l,v)=>`<p><strong style="font-size:9pt;color:#555;text-transform:uppercase">${l}</strong></p><div style="background:#f8f8f8;border:1px solid #eee;padding:10px;margin-bottom:12px;font-size:11pt;white-space:pre-line">${esc(v)}</div>`;
+  const tgs=arr=>(arr||[]).map(t=>`<span style="background:#dbeafe;color:#1e40af;border-radius:12px;padding:2px 8px;margin:2px;display:inline-block;font-size:9pt">✓ ${esc(t)}</span>`).join(' ');
+  const ql=(arr,post)=>'<ol>'+(arr||[]).map(q=>post?`<li><strong>${esc(q.soal)}</strong><br><span style="color:green;font-size:9pt">Kunci: ${esc(q.kunci)} | Skor: ${q.skor}</span></li>`:`<li>${esc(q.pertanyaan)}</li>`).join('')+'</ol>';
+  const id=r.identifikasi||{}, d=r.desain||{}, pb=r.pengalaman_belajar||{}, as=r.asesmen||{};
+  const html=`<html><head><meta charset='utf-8'><style>@page{size:A4 portrait;margin:2cm}body{font-family:Arial,sans-serif;font-size:11pt;margin:0}table{border-collapse:collapse;width:100%;margin-bottom:12px}h1{text-align:center;font-size:14pt}p{margin:6px 0;line-height:1.5}ol{margin:4px 0;padding-left:20px}li{margin-bottom:6px}</style></head><body>
+<table style="border:1px solid #999"><tr><td style="padding:4px 8px;font-size:9pt"><strong>FORMULIR</strong><br>PERENCANAAN PEMBELAJARAN MENDALAM</td><td style="font-size:8pt;width:35%;border-left:1px solid #999;padding:4px 8px">Kode Dok. : KUR/PRP/FO-001<br>Status Revisi : 02<br>Halaman : 1 dari 1<br>Tanggal Berlaku : 1 Juni 2025</td></tr></table>
+<h1>RENCANA PEMBELAJARAN MENDALAM</h1>
+<table>${row('Nama Sekolah','SMK Negeri 1 Purbalingga')}${row('Mata Pelajaran',FORM.mata_pelajaran)}${row('Guru Mata Pelajaran',FORM.guru)}${row('Fase/Kelas/Program',FORM.fase_kelas)}${row('Alokasi Waktu',FORM.jumlah_jp)}${row('Semester',FORM.semester)}${row('Topik Pembelajaran',FORM.topik)}</table>
+${sec(1,'IDENTIFIKASI','#1d4ed8',sb('Peserta Didik',id.peserta_didik)+sb('Materi Pelajaran',id.materi_pelajaran)+`<p><strong>Dimensi Profil</strong></p>${tgs(id.dimensi_profil?.dipilih)}<div style="background:#f8f8f8;padding:10px;margin-bottom:12px;white-space:pre-line">${esc(id.dimensi_profil?.karakteristik)}</div>`+`<p><strong>Visi-Misi</strong></p>${tgs(id.visi_misi?.dipilih)}<div style="background:#f8f8f8;padding:10px;margin-bottom:12px;white-space:pre-line">${esc(id.visi_misi?.karakteristik)}</div>`+`<p><strong>Integritas</strong></p>${tgs(id.integritas?.dipilih)}<div style="background:#f8f8f8;padding:10px;margin-bottom:12px;white-space:pre-line">${esc(id.integritas?.karakteristik)}</div>`+`<p><strong>Adiwiyata</strong></p>${tgs(id.adiwiyata?.dipilih)}<div style="background:#f8f8f8;padding:10px;margin-bottom:12px;white-space:pre-line">${esc(id.adiwiyata?.karakteristik)}</div>`+sb('Ramah Anak',id.ramah_anak))}
+${sec(2,'DESAIN PEMBELAJARAN','#15803d',sb('CP',d.cp)+sb('Lintas Disiplin',d.lintas_disiplin)+sb('Tujuan Pembelajaran',d.tp)+sb('Topik Esensial',d.topik_esensial)+sb('Praktik Pedagogis',d.praktik_pedagogis)+sb('Kemitraan',d.kemitraan)+sb('Lingkungan',d.lingkungan)+sb('Pemanfaatan Digital',d.pemanfaatan_digital))}
+${sec(3,'PENGALAMAN BELAJAR','#7e22ce',`<p><strong>A. Awal</strong></p><div style="background:#faf5ff;padding:10px;margin-bottom:10px;white-space:pre-line">${esc(pb.awal)}</div><p><strong>B. Inti 1. Memahami</strong></p><div style="background:#faf5ff;padding:10px;margin-bottom:10px;white-space:pre-line">${esc(pb.inti_memahami)}</div><p><strong>B. Inti 2. Mengaplikasi</strong></p><div style="background:#faf5ff;padding:10px;margin-bottom:10px;white-space:pre-line">${esc(pb.inti_mengaplikasi)}</div><p><strong>B. Inti 3. Merefleksi</strong></p><div style="background:#faf5ff;padding:10px;margin-bottom:10px;white-space:pre-line">${esc(pb.inti_merefleksi)}</div><p><strong>C. Penutup</strong></p><div style="background:#faf5ff;padding:10px;white-space:pre-line">${esc(pb.penutup)}</div>`)}
+${sec(4,'ASESMEN','#c2410c','<p><strong>A. Pre-Test</strong></p>'+ql(as.pre_test)+'<p><strong>B. Proses</strong></p>'+ql(as.proses)+'<p><strong>C. Post-Test</strong></p>'+ql(as.post_test,true))}
+<br><table style="width:100%;text-align:center;margin-top:20px"><tr>
+<td style="padding:10px"><p>Mengetahui,<br>Kepala SMK N 1 Purbalingga</p><br><br><br><p><strong>Maryono, S.Pd., M.Si.</strong><br><span style="font-size:9pt">NIP. 19660701 200012 1 002</span></p></td>
+<td style="padding:10px"><p>WKS 1 Kurikulum,</p><br><br><br><p><strong>Satyo Nugroho, S.Kom.</strong><br><span style="font-size:9pt">NIP. 19780714 200903 1 006</span></p></td>
+<td style="padding:10px"><p>Purbalingga, ${tgl}<br>Guru Mata Pelajaran,</p><br><br><br><p><strong>${esc(FORM.guru)}</strong><br><span style="font-size:9pt">NIP. 19780714 200903 1 006</span></p></td>
+</tr></table></body></html>`;
+  const blob=new Blob(['\ufeff',html],{type:'application/msword;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download=`RPM_${(FORM.mata_pelajaran||'Dok').replace(/\s+/g,'_')}.doc`; a.click();
+  showToast('File DOC berhasil diunduh.');
+}
+
+function printPdf(){
+  if(!RPM) return;
+  const r=RPM, tgl=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  const esc=s=>String(s||'').replace(/[&<>"']/g,(m)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]||m));
+  const row=(k,v)=>`<tr><td style="font-weight:bold;background:#f0f4ff;padding:6px 10px;border:1px solid #ccc;width:35%">${k}</td><td style="padding:6px 10px;border:1px solid #ccc">${v||'—'}</td></tr>`;
+  const sec=(n,t,c,b)=>`<h2 style="background:${c};color:#fff;padding:8px 14px;font-size:12pt;margin:16px 0 0">${n}. ${t}</h2><div style="border:1px solid #ddd;padding:12px">${b}</div>`;
+  const sb=(l,v)=>`<p style="font-size:9pt;font-weight:bold;color:#555;text-transform:uppercase;margin:10px 0 3px">${l}</p><div style="background:#f8f8f8;border:1px solid #eee;padding:8px;margin-bottom:10px;font-size:10.5pt;white-space:pre-line">${esc(v)}</div>`;
+  const tgs=arr=>(arr||[]).map(t=>`<span style="background:#dbeafe;color:#1e40af;border-radius:12px;padding:2px 8px;margin:2px;display:inline-block;font-size:9pt">✓ ${esc(t)}</span>`).join(' ');
+  const ql=(arr,post)=>'<ol>'+(arr||[]).map(q=>post?`<li><strong>${esc(q.soal)}</strong><br><span style="color:green;font-size:9pt">Kunci: ${esc(q.kunci)} | Skor: ${q.skor}</span></li>`:`<li>${esc(q.pertanyaan)}</li>`).join('')+'</ol>';
+  const id=r.identifikasi||{},d=r.desain||{},pb=r.pengalaman_belajar||{},as=r.asesmen||{};
+  const html=`<!DOCTYPE html><html><head><meta charset='utf-8'>
+<style>
+@page{size:A4 portrait;margin:2cm}
+body{font-family:Arial,sans-serif;font-size:10.5pt;margin:0;color:#111}
+table{border-collapse:collapse;width:100%;margin-bottom:10px}
+h1{text-align:center;font-size:14pt;margin:8px 0}
+p{margin:5px 0;line-height:1.5}
+ol{margin:4px 0;padding-left:18px}
+li{margin-bottom:5px}
+h2{page-break-after:avoid}
+</style></head><body>
+<table style="border:1px solid #999;width:100%;margin-bottom:6px"><tr>
+<td style="padding:4px 8px;font-size:9pt"><strong>FORMULIR</strong><br>PERENCANAAN PEMBELAJARAN MENDALAM</td>
+<td style="font-size:8pt;width:35%;border-left:1px solid #999;padding:4px 8px">Kode Dok. : KUR/PRP/FO-001<br>Status Revisi : 02<br>Halaman : 1 dari 1<br>Tanggal Berlaku : 1 Juni 2025</td>
+</tr></table>
+<h1>RENCANA PEMBELAJARAN MENDALAM</h1>
+<table>${row('Nama Sekolah','SMK Negeri 1 Purbalingga')}${row('Mata Pelajaran',FORM.mata_pelajaran)}${row('Guru Mata Pelajaran',FORM.guru)}${row('Fase/Kelas/Program',FORM.fase_kelas)}${row('Alokasi Waktu',FORM.jumlah_jp)}${row('Semester',FORM.semester)}${row('Topik Pembelajaran',FORM.topik)}</table>
+${sec(1,'IDENTIFIKASI','#1d4ed8',sb('Peserta Didik',id.peserta_didik)+sb('Materi Pelajaran',id.materi_pelajaran)+`<p style="font-size:9pt;font-weight:bold;color:#555;text-transform:uppercase;margin:10px 0 3px">Dimensi Profil Lulusan</p>${tgs(id.dimensi_profil?.dipilih)}<div style="background:#f8f8f8;padding:8px;margin-bottom:10px;white-space:pre-line;font-size:10.5pt">${esc(id.dimensi_profil?.karakteristik)}</div><p style="font-size:9pt;font-weight:bold;color:#555;text-transform:uppercase;margin:10px 0 3px">Visi-Misi Sekolah (SMART)</p>${tgs(id.visi_misi?.dipilih)}<div style="background:#f8f8f8;padding:8px;margin-bottom:10px;white-space:pre-line;font-size:10.5pt">${esc(id.visi_misi?.karakteristik)}</div><p style="font-size:9pt;font-weight:bold;color:#555;text-transform:uppercase;margin:10px 0 3px">Sekolah Berintegritas</p>${tgs(id.integritas?.dipilih)}<div style="background:#f8f8f8;padding:8px;margin-bottom:10px;white-space:pre-line;font-size:10.5pt">${esc(id.integritas?.karakteristik)}</div><p style="font-size:9pt;font-weight:bold;color:#555;text-transform:uppercase;margin:10px 0 3px">Sekolah Adiwiyata</p>${tgs(id.adiwiyata?.dipilih)}<div style="background:#f8f8f8;padding:8px;margin-bottom:10px;white-space:pre-line;font-size:10.5pt">${esc(id.adiwiyata?.karakteristik)}</div>`+sb('Sekolah Ramah Anak',id.ramah_anak))}
+${sec(2,'DESAIN PEMBELAJARAN','#15803d',sb('Capaian Pembelajaran',d.cp)+sb('Lintas Disiplin',d.lintas_disiplin)+sb('Tujuan Pembelajaran',d.tp)+sb('Topik Esensial',d.topik_esensial)+sb('Praktik Pedagogis',d.praktik_pedagogis)+sb('Kemitraan',d.kemitraan)+sb('Lingkungan',d.lingkungan)+sb('Pemanfaatan Digital',d.pemanfaatan_digital))}
+${sec(3,'PENGALAMAN BELAJAR','#7e22ce',sb('A. Awal',pb.awal)+sb('B. Inti 1. Memahami',pb.inti_memahami)+sb('B. Inti 2. Mengaplikasi',pb.inti_mengaplikasi)+sb('B. Inti 3. Merefleksi',pb.inti_merefleksi)+sb('C. Penutup',pb.penutup))}
+${sec(4,'ASESMEN','#c2410c','<p style="font-weight:bold;margin:8px 0 4px">A. Pre-Test</p>'+ql(as.pre_test)+'<p style="font-weight:bold;margin:8px 0 4px">B. Asesmen Proses</p>'+ql(as.proses)+'<p style="font-weight:bold;margin:8px 0 4px">C. Post-Test</p>'+ql(as.post_test,true))}
+<br>
+<table style="width:100%;text-align:center;margin-top:16px"><tr>
+<td style="padding:8px"><p>Mengetahui,<br>Kepala SMK N 1 Purbalingga</p><br><br><br><p><strong>Maryono, S.Pd., M.Si.</strong><br><span style="font-size:9pt">NIP. 19660701 200012 1 002</span></p></td>
+<td style="padding:8px"><p>WKS 1 Kurikulum,</p><br><br><br><p><strong>Satyo Nugroho, S.Kom.</strong><br><span style="font-size:9pt">NIP. 19780714 200903 1 006</span></p></td>
+<td style="padding:8px"><p>Purbalingga, ${tgl}<br>Guru Mata Pelajaran,</p><br><br><br><p><strong>${esc(FORM.guru)}</strong><br><span style="font-size:9pt">NIP. 19780714 200903 1 006</span></p></td>
+</tr></table>
+</body></html>`;
+  const w=window.open('','_blank'); w.document.write(html); w.document.close(); w.focus();
+  setTimeout(()=>w.print(),600);
+  showToast('Dialog cetak dibuka. Pilih Simpan sebagai PDF.');
+}
+
+async function copyMd(){
+  if(!RPM) return;
+  const r=RPM;
+  const md=`# RPM – ${FORM.topik}\n\n**Mata Pelajaran:** ${FORM.mata_pelajaran}\n**Guru:** ${FORM.guru}\n**Fase:** ${FORM.fase_kelas}\n**Semester:** ${FORM.semester}\n\n## Peserta Didik\n${r.identifikasi?.peserta_didik}\n\n## Materi Pelajaran\n${r.identifikasi?.materi_pelajaran}\n\n## Tujuan Pembelajaran\n${r.desain?.tp}\n\n## Pengalaman Belajar\n### Awal\n${r.pengalaman_belajar?.awal}\n### Memahami\n${r.pengalaman_belajar?.inti_memahami}\n### Mengaplikasi\n${r.pengalaman_belajar?.inti_mengaplikasi}\n### Merefleksi\n${r.pengalaman_belajar?.inti_merefleksi}\n### Penutup\n${r.pengalaman_belajar?.penutup}`;
+  await navigator.clipboard.writeText(md);
+  showToast('Markdown berhasil disalin.');
+}
+</script>
+</body>
+</html>
